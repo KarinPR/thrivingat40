@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Why Your Energy Completely Changed After 40 – Thriving at 40</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #C9A96E;
+    --bg: #0A0A0A;
+    --text: #ffffff;
+    --muted: rgba(255,255,255,0.65);
+    --card-bg: #111418;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+  }
+
+  .topbar {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(10,10,10,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(201,169,110,0.2);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 24px;
+  }
+  .topbar-brand { font-family: 'Bebas Neue', sans-serif; color: var(--gold); font-size: 20px; letter-spacing: 1px; }
+  .topbar-progress { color: var(--muted); font-size: 13px; }
+
+  .section { max-width: 680px; margin: 0 auto; padding: 64px 24px; }
+  .section + .section { padding-top: 0; }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    color: var(--gold);
+    font-size: clamp(38px, 8vw, 62px);
+    line-height: 1.05;
+    letter-spacing: 1px;
+    margin-bottom: 28px;
+  }
+
+  .identity-para {
+    font-style: italic;
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 36px;
+    border-left: 3px solid var(--gold);
+    padding-left: 20px;
+  }
+
+  .btn-gold {
+    display: block;
+    width: 100%;
+    padding: 20px 28px;
+    background: var(--gold);
+    color: var(--bg);
+    font-family: 'Inter', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    transition: opacity .2s;
+    margin-bottom: 12px;
+  }
+  .btn-gold:hover { opacity: 0.88; }
+
+  .divider { width: 60px; height: 3px; background: var(--gold); margin: 0 0 32px; }
+
+  h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    color: var(--text);
+    font-size: clamp(28px, 5vw, 40px);
+    letter-spacing: 1px;
+    margin-bottom: 24px;
+  }
+
+  p { margin-bottom: 20px; color: rgba(255,255,255,0.85); }
+
+  .pull-quote {
+    font-family: 'Bebas Neue', sans-serif;
+    color: var(--gold);
+    font-size: clamp(22px, 4vw, 30px);
+    line-height: 1.3;
+    margin: 40px 0;
+    padding: 24px 28px;
+    border-left: 4px solid var(--gold);
+    background: rgba(201,169,110,0.06);
+    border-radius: 0 8px 8px 0;
+  }
+
+  .personal-framing { color: var(--muted); font-style: italic; margin-bottom: 32px; }
+
+  .product-card {
+    background: var(--card-bg);
+    border-left: 4px solid var(--gold);
+    border-radius: 10px;
+    padding: 28px 32px;
+    margin-bottom: 28px;
+  }
+  .product-name {
+    font-family: 'Bebas Neue', sans-serif;
+    color: var(--gold);
+    font-size: 26px;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+  }
+  .product-card ul { list-style: none; padding: 0; }
+  .product-card li {
+    padding: 8px 0;
+    padding-left: 20px;
+    position: relative;
+    color: rgba(255,255,255,0.85);
+  }
+  .product-card li::before { content: "◆"; position: absolute; left: 0; color: var(--gold); font-size: 10px; top: 12px; }
+
+  .social-proof { color: var(--muted); font-style: italic; margin-bottom: 32px; font-size: 15px; }
+
+  .sticky-bottom {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(10,10,10,0.97);
+    border-top: 1px solid var(--gold);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 24px;
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+  }
+  .sticky-bottom.visible { transform: translateY(0); }
+  .sticky-bottom-name { font-family: 'Bebas Neue', sans-serif; color: var(--gold); font-size: 18px; }
+  .sticky-bottom .btn-sm {
+    padding: 10px 20px;
+    background: var(--gold);
+    color: var(--bg);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px; font-weight: 700;
+    text-decoration: none; border-radius: 8px;
+    text-transform: uppercase; letter-spacing: 1px;
+    white-space: nowrap;
+  }
+
+  footer {
+    max-width: 680px; margin: 0 auto;
+    padding: 40px 24px 80px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .disclaimer { color: rgba(255,255,255,0.35); font-size: 12px; line-height: 1.6; margin-bottom: 10px; }
+  .fda { color: rgba(255,255,255,0.25); font-size: 11px; line-height: 1.6; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="topbar-brand">Thriving at 40</span>
+  <span class="topbar-progress">2 min read</span>
+</div>
+
+<!-- SECTION 1: Identity Confirmation -->
+<div class="section" id="top">
+  <h1>Why Your Energy Completely Changed After 40 It Is Not What You Think</h1>
+
+  <p class="identity-para">If you are a woman in your 40s or 50s noticing your energy is different, your sleep is lighter, your body responds differently to the same habits that used to work, you are not imagining it. Something real shifts in the body during this stage and most conventional advice was not designed for it.</p>
+
+  <a class="btn-gold" href="#product" onclick="document.getElementById('product').scrollIntoView({behavior:'smooth'});return false;">Show Me What Changed</a>
+</div>
+
+<!-- SECTION 2: Pattern Break Insight -->
+<div class="section">
+  <div class="divider"></div>
+  <h2>The Energy Shift Is Physiological Not Personal</h2>
+
+  <p>The hormonal environment shifts significantly after 40, affecting energy systems, sleep architecture, and how the body responds to stress. This is not a motivation problem. It is a physiological change that most wellness advice was not written to address.</p>
+
+  <p>Cortisol sensitivity increases during this stage, making recovery harder and affecting how the body stores and burns energy. The same workout, the same sleep schedule, the same diet produces different results because the hormonal context has changed.</p>
+
+  <p>Nutritional needs change specifically after 40. Many women find that approaches which worked in their 30s produce different results now. This is not failure. It is biology asking for a different kind of support.</p>
+
+  <div class="pull-quote">This is not about trying harder. It is about understanding what actually changed.</div>
+</div>
+
+<!-- SECTION 3: Product -->
+<div class="section" id="product">
+  <div class="divider"></div>
+  <h2>What I Added To My Routine</h2>
+
+  <p class="personal-framing">After looking into adaptogenic mushrooms specifically for hormonal changes I kept coming back to one formula.</p>
+
+  <div class="product-card">
+    <div class="product-name">Menovelle</div>
+    <ul>
+      <li>Cordyceps, Reishi, Shiitake, and Lion's Mane mushroom blend</li>
+      <li>Stimulant-free formula</li>
+      <li>Non-GMO and GMP-certified</li>
+      <li>Designed to support women going through hormonal changes</li>
+    </ul>
+  </div>
+
+  <p class="social-proof">Many women find this helpful when other approaches have not worked.</p>
+
+  <a class="btn-gold" href="https://menovelle24.com/text.php?aff=vk4ursrvs58da&cam=ig_menovelle" target="_blank" rel="noopener">See Full Details and Current Pricing</a>
+</div>
+
+<footer>
+  <p class="disclaimer">This page contains affiliate links. I earn a commission if you purchase at no extra cost to you.</p>
+  <p class="fda">These statements have not been evaluated by the FDA. This product is not intended to diagnose, treat, cure, or prevent any disease. Always consult your healthcare provider before starting any supplement.</p>
+</footer>
+
+<div class="sticky-bottom" id="sticky-bar">
+  <span class="sticky-bottom-name">Menovelle</span>
+  <a class="btn-sm" href="https://menovelle24.com/text.php?aff=vk4ursrvs58da&cam=ig_menovelle" target="_blank" rel="noopener">See Details</a>
+</div>
+
+<script>
+  const hero = document.getElementById('top');
+  const bar  = document.getElementById('sticky-bar');
+  const obs  = new IntersectionObserver(([e]) => {
+    bar.classList.toggle('visible', !e.isIntersecting);
+  }, { threshold: 0 });
+  obs.observe(hero);
+</script>
+</body>
+</html>
