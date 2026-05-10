@@ -1,235 +1,650 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Why Your Energy Completely Changed After 40 – Thriving at 40</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;700&display=swap" rel="stylesheet">
-<style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Why Your Energy Completely Changed After 40 – Thriving at 40</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-  :root {
-    --gold: #C9A96E;
-    --bg: #0A0A0A;
-    --text: #ffffff;
-    --muted: rgba(255,255,255,0.65);
-    --card-bg: #111418;
-  }
+    :root {
+      --gold: #C9A84C;
+      --gold-mid: rgba(201,168,76,0.28);
+      --gold-dim: rgba(201,168,76,0.08);
+      --bg: #070707;
+      --bg2: #110A18;
+      --text: #EDE9E0;
+      --muted: rgba(237,233,224,0.52);
+      --card-bg: #120A1A;
+      --accent: rgba(140,80,180,0.12);
+    }
 
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Inter', sans-serif;
-    font-size: 17px;
-    line-height: 1.65;
-  }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 17px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
 
-  .topbar {
-    position: sticky; top: 0; z-index: 100;
-    background: rgba(10,10,10,0.95);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid rgba(201,169,110,0.2);
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 12px 24px;
-  }
-  .topbar-brand { font-family: 'Bebas Neue', sans-serif; color: var(--gold); font-size: 20px; letter-spacing: 1px; }
-  .topbar-progress { color: var(--muted); font-size: 13px; }
+    /* Grain */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity: 0.035;
+      pointer-events: none;
+      z-index: 9998;
+    }
 
-  .section { max-width: 680px; margin: 0 auto; padding: 64px 24px; }
-  .section + .section { padding-top: 0; }
+    /* Reading progress */
+    #progress-bar {
+      position: fixed;
+      top: 0; left: 0;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg, #7B3FA0, var(--gold), #E8C96A);
+      z-index: 9999;
+      transition: width 0.1s linear;
+    }
 
-  h1 {
-    font-family: 'Bebas Neue', sans-serif;
-    color: var(--gold);
-    font-size: clamp(38px, 8vw, 62px);
-    line-height: 1.05;
-    letter-spacing: 1px;
-    margin-bottom: 28px;
-  }
+    /* Topbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(7,7,7,0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,168,76,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 28px;
+    }
 
-  .identity-para {
-    font-style: italic;
-    color: var(--muted);
-    font-size: 18px;
-    line-height: 1.7;
-    margin-bottom: 36px;
-    border-left: 3px solid var(--gold);
-    padding-left: 20px;
-  }
+    .topbar-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 400;
+      font-size: 18px;
+      color: var(--gold);
+      letter-spacing: 0.5px;
+      text-decoration: none;
+    }
 
-  .btn-gold {
-    display: block;
-    width: 100%;
-    padding: 20px 28px;
-    background: var(--gold);
-    color: var(--bg);
-    font-family: 'Inter', sans-serif;
-    font-size: 17px;
-    font-weight: 700;
-    text-align: center;
-    text-decoration: none;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    border-radius: 10px;
-    border: none;
-    cursor: pointer;
-    transition: opacity .2s;
-    margin-bottom: 12px;
-  }
-  .btn-gold:hover { opacity: 0.88; }
+    .topbar-meta {
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 1px;
+    }
 
-  .divider { width: 60px; height: 3px; background: var(--gold); margin: 0 0 32px; }
+    /* Layout */
+    .wrap {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
 
-  h2 {
-    font-family: 'Bebas Neue', sans-serif;
-    color: var(--text);
-    font-size: clamp(28px, 5vw, 40px);
-    letter-spacing: 1px;
-    margin-bottom: 24px;
-  }
+    /* ── Hero ── */
+    .hero {
+      padding: 72px 0 56px;
+      position: relative;
+    }
 
-  p { margin-bottom: 20px; color: rgba(255,255,255,0.85); }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; right: -80px;
+      width: 380px; height: 380px;
+      background: radial-gradient(ellipse, rgba(80,20,120,0.18) 0%, transparent 68%);
+      pointer-events: none;
+    }
 
-  .pull-quote {
-    font-family: 'Bebas Neue', sans-serif;
-    color: var(--gold);
-    font-size: clamp(22px, 4vw, 30px);
-    line-height: 1.3;
-    margin: 40px 0;
-    padding: 24px 28px;
-    border-left: 4px solid var(--gold);
-    background: rgba(201,169,110,0.06);
-    border-radius: 0 8px 8px 0;
-  }
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 28px;
+    }
 
-  .personal-framing { color: var(--muted); font-style: italic; margin-bottom: 32px; }
+    .section-tag::before {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 1px;
+      background: var(--gold);
+    }
 
-  .product-card {
-    background: var(--card-bg);
-    border-left: 4px solid var(--gold);
-    border-radius: 10px;
-    padding: 28px 32px;
-    margin-bottom: 28px;
-  }
-  .product-name {
-    font-family: 'Bebas Neue', sans-serif;
-    color: var(--gold);
-    font-size: 26px;
-    letter-spacing: 1px;
-    margin-bottom: 16px;
-  }
-  .product-card ul { list-style: none; padding: 0; }
-  .product-card li {
-    padding: 8px 0;
-    padding-left: 20px;
-    position: relative;
-    color: rgba(255,255,255,0.85);
-  }
-  .product-card li::before { content: "◆"; position: absolute; left: 0; color: var(--gold); font-size: 10px; top: 12px; }
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: clamp(40px, 8vw, 64px);
+      line-height: 1.05;
+      letter-spacing: -0.5px;
+      color: var(--text);
+      margin-bottom: 32px;
+    }
 
-  .social-proof { color: var(--muted); font-style: italic; margin-bottom: 32px; font-size: 15px; }
+    h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
 
-  .sticky-bottom {
-    position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
-    background: rgba(10,10,10,0.97);
-    border-top: 1px solid var(--gold);
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 12px 24px;
-    transform: translateY(100%);
-    transition: transform 0.3s ease;
-  }
-  .sticky-bottom.visible { transform: translateY(0); }
-  .sticky-bottom-name { font-family: 'Bebas Neue', sans-serif; color: var(--gold); font-size: 18px; }
-  .sticky-bottom .btn-sm {
-    padding: 10px 20px;
-    background: var(--gold);
-    color: var(--bg);
-    font-family: 'Inter', sans-serif;
-    font-size: 14px; font-weight: 700;
-    text-decoration: none; border-radius: 8px;
-    text-transform: uppercase; letter-spacing: 1px;
-    white-space: nowrap;
-  }
+    .identity-para {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 20px;
+      line-height: 1.7;
+      color: var(--muted);
+      margin-bottom: 40px;
+      padding-left: 22px;
+      border-left: 2px solid var(--gold-mid);
+    }
 
-  footer {
-    max-width: 680px; margin: 0 auto;
-    padding: 40px 24px 80px;
-    border-top: 1px solid rgba(255,255,255,0.08);
-  }
-  .disclaimer { color: rgba(255,255,255,0.35); font-size: 12px; line-height: 1.6; margin-bottom: 10px; }
-  .fda { color: rgba(255,255,255,0.25); font-size: 11px; line-height: 1.6; }
-</style>
+    /* ── CTA button ── */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 18px 32px;
+      background: var(--gold);
+      color: #080808;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 2px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.25s, transform 0.25s;
+      width: 100%;
+      justify-content: center;
+      max-width: 480px;
+    }
+
+    .btn-primary:hover {
+      background: #dbb94e;
+      transform: translateY(-2px);
+    }
+
+    .btn-primary .arr { font-size: 16px; }
+
+    /* ── Sections ── */
+    .section {
+      padding: 64px 0 0;
+    }
+
+    h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 400;
+      font-size: clamp(30px, 5vw, 44px);
+      line-height: 1.1;
+      color: var(--text);
+      margin-bottom: 32px;
+    }
+
+    h2 em { font-style: italic; color: var(--gold); }
+
+    p {
+      color: rgba(237,233,224,0.82);
+      margin-bottom: 22px;
+    }
+
+    /* Checklist */
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin-bottom: 16px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 16px 20px;
+      cursor: pointer;
+      border-radius: 3px;
+      transition: background 0.2s;
+      user-select: none;
+    }
+
+    .check-item:hover { background: rgba(201,168,76,0.04); }
+
+    .check-item input[type="checkbox"] { display: none; }
+
+    .check-box {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      border: 1px solid var(--gold-mid);
+      border-radius: 2px;
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .check-box::after {
+      content: '';
+      width: 5px;
+      height: 9px;
+      border-right: 2px solid #080808;
+      border-bottom: 2px solid #080808;
+      transform: rotate(42deg) translateY(-1px);
+      opacity: 0;
+      transition: opacity 0.15s;
+    }
+
+    .check-item input:checked ~ .check-label { color: var(--text); }
+
+    .check-item input:checked + .check-box {
+      background: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .check-item input:checked + .check-box::after { opacity: 1; }
+
+    .check-label {
+      font-size: 16px;
+      color: rgba(237,233,224,0.7);
+      line-height: 1.55;
+      transition: color 0.2s;
+    }
+
+    .check-count {
+      margin-top: 12px;
+      padding: 14px 20px;
+      background: var(--gold-dim);
+      border-left: 2px solid var(--gold);
+      border-radius: 0 3px 3px 0;
+      font-size: 14px;
+      color: var(--gold);
+      font-style: italic;
+      display: none;
+    }
+
+    .check-count.show { display: block; }
+
+    /* Science section */
+    .divider-line {
+      width: 48px;
+      height: 1px;
+      background: var(--gold);
+      margin: 64px 0 40px;
+    }
+
+    .pull-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: clamp(24px, 4vw, 34px);
+      line-height: 1.4;
+      color: var(--gold);
+      padding: 32px 36px;
+      margin: 40px 0;
+      border-left: 2px solid var(--gold);
+      background: radial-gradient(ellipse at left, rgba(120,50,160,0.1), transparent 60%);
+      border-radius: 0 4px 4px 0;
+    }
+
+    /* Mushroom ingredient tags */
+    .ingredients {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 20px 0 28px;
+    }
+
+    .ingredient-tag {
+      padding: 6px 14px;
+      border: 1px solid var(--gold-mid);
+      border-radius: 20px;
+      font-size: 13px;
+      color: var(--gold);
+      font-style: italic;
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* Product section */
+    .product-section {
+      padding: 64px 0 0;
+    }
+
+    .personal-note {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 19px;
+      color: var(--muted);
+      margin-bottom: 36px;
+      line-height: 1.65;
+    }
+
+    .product-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(201,168,76,0.15);
+      border-radius: 4px;
+      padding: 36px 32px;
+      margin-bottom: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, #7B3FA0 20%, var(--gold) 50%, #E8C96A 70%, transparent 100%);
+    }
+
+    .product-card::after {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 220px; height: 220px;
+      background: radial-gradient(ellipse, rgba(120,50,160,0.1), transparent 65%);
+      pointer-events: none;
+    }
+
+    .product-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 36px;
+      color: var(--gold);
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .product-tagline {
+      font-size: 13px;
+      color: var(--muted);
+      letter-spacing: 1px;
+      margin-bottom: 28px;
+      font-style: italic;
+    }
+
+    .product-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .product-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      font-size: 15px;
+      color: rgba(237,233,224,0.82);
+      line-height: 1.5;
+    }
+
+    .product-features li::before {
+      content: '◆';
+      color: var(--gold);
+      font-size: 8px;
+      margin-top: 5px;
+      flex-shrink: 0;
+    }
+
+    .social-proof {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 17px;
+      color: var(--muted);
+      margin-bottom: 32px;
+      text-align: center;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+    .reveal.shown { opacity: 1; transform: none; }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+
+    /* Sticky bottom bar */
+    .sticky-bar {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      z-index: 200;
+      background: rgba(7,7,7,0.97);
+      border-top: 1px solid var(--gold-mid);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 24px;
+      transform: translateY(100%);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .sticky-bar.visible { transform: translateY(0); }
+
+    .sticky-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .btn-sticky {
+      padding: 11px 22px;
+      background: var(--gold);
+      color: #080808;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 2px;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+    .btn-sticky:hover { background: #dbb94e; }
+
+    /* Footer */
+    footer {
+      padding: 56px 0 100px;
+      margin-top: 64px;
+      border-top: 1px solid rgba(237,233,224,0.06);
+    }
+
+    .disclaimer {
+      font-size: 12px;
+      color: rgba(237,233,224,0.3);
+      line-height: 1.7;
+      margin-bottom: 10px;
+    }
+
+    .fda {
+      font-size: 11px;
+      color: rgba(237,233,224,0.2);
+      line-height: 1.7;
+    }
+  </style>
 </head>
 <body>
+  <div id="progress-bar" role="progressbar" aria-hidden="true"></div>
 
-<div class="topbar">
-  <span class="topbar-brand">Thriving at 40</span>
-  <span class="topbar-progress">2 min read</span>
-</div>
+  <nav class="topbar">
+    <a href="/" class="topbar-brand">Thriving at 40</a>
+    <span class="topbar-meta">2 min read</span>
+  </nav>
 
-<!-- SECTION 1: Identity Confirmation -->
-<div class="section" id="top">
-  <h1>Why Your Energy Completely Changed After 40 It Is Not What You Think</h1>
+  <!-- HERO -->
+  <div class="wrap">
+    <div class="hero" id="top">
+      <div class="section-tag">Hormonal Wellness</div>
+      <h1>Why Your Energy <em>Completely Changed</em> After 40 — It Is Not What You Think</h1>
+      <p class="identity-para">If you are a woman in your 40s or 50s noticing your energy is different, your sleep is lighter, your body responds differently to the same habits that used to work — you are not imagining it. Something real shifts in the body during this stage and most conventional advice was not designed for it.</p>
+      <a class="btn-primary" href="#product" id="hero-cta">Show Me What Changed <span class="arr">↓</span></a>
+    </div>
 
-  <p class="identity-para">If you are a woman in your 40s or 50s noticing your energy is different, your sleep is lighter, your body responds differently to the same habits that used to work, you are not imagining it. Something real shifts in the body during this stage and most conventional advice was not designed for it.</p>
+    <!-- CHECKLIST -->
+    <div class="section reveal">
+      <h2>Does any of this <em>feel true</em> right now?</h2>
+      <div class="checklist" id="checklist">
+        <label class="check-item">
+          <input type="checkbox">
+          <span class="check-box"></span>
+          <span class="check-label">Energy that is different — not just tired, but a different kind of tired</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox">
+          <span class="check-box"></span>
+          <span class="check-label">Sleep that is lighter or less restorative than it used to be</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox">
+          <span class="check-box"></span>
+          <span class="check-label">Body responding differently to the same exercise and diet habits</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox">
+          <span class="check-box"></span>
+          <span class="check-label">Recovery taking longer than it did a few years ago</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox">
+          <span class="check-box"></span>
+          <span class="check-label">A sense that your hormonal environment has quietly shifted</span>
+        </label>
+      </div>
+      <div class="check-count" id="check-count"></div>
+    </div>
 
-  <a class="btn-gold" href="#product" onclick="document.getElementById('product').scrollIntoView({behavior:'smooth'});return false;">Show Me What Changed</a>
-</div>
+    <!-- SCIENCE -->
+    <div class="section reveal reveal-delay-1">
+      <div class="divider-line"></div>
+      <h2>The Energy Shift Is <em>Physiological</em> — Not Personal</h2>
 
-<!-- SECTION 2: Pattern Break Insight -->
-<div class="section">
-  <div class="divider"></div>
-  <h2>The Energy Shift Is Physiological Not Personal</h2>
+      <p>The hormonal environment shifts significantly after 40, affecting energy systems, sleep architecture, and how the body responds to stress. This is not a motivation problem. It is a physiological change that most wellness advice was not written to address.</p>
 
-  <p>The hormonal environment shifts significantly after 40, affecting energy systems, sleep architecture, and how the body responds to stress. This is not a motivation problem. It is a physiological change that most wellness advice was not written to address.</p>
+      <p>Cortisol sensitivity increases during this stage, making recovery harder and affecting how the body stores and burns energy. The same workout, the same sleep schedule, the same diet produces different results because the hormonal context has changed.</p>
 
-  <p>Cortisol sensitivity increases during this stage, making recovery harder and affecting how the body stores and burns energy. The same workout, the same sleep schedule, the same diet produces different results because the hormonal context has changed.</p>
+      <p>Nutritional needs change specifically after 40. Many women find that approaches which worked in their 30s produce different results now. This is not failure. It is biology asking for a different kind of support.</p>
 
-  <p>Nutritional needs change specifically after 40. Many women find that approaches which worked in their 30s produce different results now. This is not failure. It is biology asking for a different kind of support.</p>
+      <p>Adaptogenic mushrooms have been studied for their relationship to the body's stress response and energy systems. They are not stimulants. They work with how the body already functions rather than overriding it.</p>
 
-  <div class="pull-quote">This is not about trying harder. It is about understanding what actually changed.</div>
-</div>
+      <div class="ingredients">
+        <span class="ingredient-tag">Cordyceps</span>
+        <span class="ingredient-tag">Reishi</span>
+        <span class="ingredient-tag">Lion's Mane</span>
+        <span class="ingredient-tag">Shiitake</span>
+      </div>
 
-<!-- SECTION 3: Product -->
-<div class="section" id="product">
-  <div class="divider"></div>
-  <h2>What I Added To My Routine</h2>
+      <blockquote class="pull-quote">This is not about trying harder. It is about understanding what actually changed.</blockquote>
+    </div>
 
-  <p class="personal-framing">After looking into adaptogenic mushrooms specifically for hormonal changes I kept coming back to one formula.</p>
+    <!-- PRODUCT -->
+    <div class="product-section reveal reveal-delay-1" id="product">
+      <div class="divider-line"></div>
+      <h2>What I Added to <em>My Routine</em></h2>
 
-  <div class="product-card">
-    <div class="product-name">Menovelle</div>
-    <ul>
-      <li>Cordyceps, Reishi, Shiitake, and Lion's Mane mushroom blend</li>
-      <li>Stimulant-free formula</li>
-      <li>Non-GMO and GMP-certified</li>
-      <li>Designed to support women going through hormonal changes</li>
-    </ul>
+      <p class="personal-note">After looking into adaptogenic mushrooms specifically for hormonal changes, I kept coming back to one formula.</p>
+
+      <div class="product-card">
+        <div class="product-name">Menovelle</div>
+        <div class="product-tagline">Adaptogenic Mushroom Blend · Stimulant-Free</div>
+        <ul class="product-features">
+          <li>Cordyceps, Reishi, Shiitake, and Lion's Mane mushroom blend</li>
+          <li>Stimulant-free formula — works with your body's natural rhythms</li>
+          <li>Non-GMO and GMP-certified</li>
+          <li>Designed to support women going through hormonal changes</li>
+        </ul>
+      </div>
+
+      <p class="social-proof">Many women find this helpful when other approaches have not worked.</p>
+
+      <a class="btn-primary" href="https://menovelle24.com/text.php?aff=vk4ursrvs58da&cam=ig_menovelle" target="_blank" rel="noopener">See Full Details and Current Pricing <span class="arr">→</span></a>
+    </div>
+
+    <footer>
+      <p class="disclaimer">This page contains affiliate links. I earn a commission if you purchase at no extra cost to you.</p>
+      <p class="fda">These statements have not been evaluated by the FDA. This product is not intended to diagnose, treat, cure, or prevent any disease. Always consult your healthcare provider before starting any supplement.</p>
+    </footer>
   </div>
 
-  <p class="social-proof">Many women find this helpful when other approaches have not worked.</p>
+  <!-- STICKY BAR -->
+  <div class="sticky-bar" id="sticky-bar" aria-hidden="true">
+    <span class="sticky-name">Menovelle</span>
+    <a class="btn-sticky" href="https://menovelle24.com/text.php?aff=vk4ursrvs58da&cam=ig_menovelle" target="_blank" rel="noopener">See Details</a>
+  </div>
 
-  <a class="btn-gold" href="https://menovelle24.com/text.php?aff=vk4ursrvs58da&cam=ig_menovelle" target="_blank" rel="noopener">See Full Details and Current Pricing</a>
-</div>
+  <script>
+    // Reading progress
+    const bar = document.getElementById('progress-bar');
+    window.addEventListener('scroll', () => {
+      const scrolled = window.scrollY;
+      const total = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.width = Math.min(100, (scrolled / total) * 100) + '%';
+    }, { passive: true });
 
-<footer>
-  <p class="disclaimer">This page contains affiliate links. I earn a commission if you purchase at no extra cost to you.</p>
-  <p class="fda">These statements have not been evaluated by the FDA. This product is not intended to diagnose, treat, cure, or prevent any disease. Always consult your healthcare provider before starting any supplement.</p>
-</footer>
+    // Sticky bar
+    const heroEl = document.getElementById('top');
+    const stickyBar = document.getElementById('sticky-bar');
+    const heroObs = new IntersectionObserver(([e]) => {
+      stickyBar.classList.toggle('visible', !e.isIntersecting);
+      stickyBar.setAttribute('aria-hidden', e.isIntersecting ? 'true' : 'false');
+    }, { threshold: 0 });
+    heroObs.observe(heroEl);
 
-<div class="sticky-bottom" id="sticky-bar">
-  <span class="sticky-bottom-name">Menovelle</span>
-  <a class="btn-sm" href="https://menovelle24.com/text.php?aff=vk4ursrvs58da&cam=ig_menovelle" target="_blank" rel="noopener">See Details</a>
-</div>
+    // Smooth scroll for hero CTA
+    document.getElementById('hero-cta').addEventListener('click', e => {
+      e.preventDefault();
+      document.getElementById('product').scrollIntoView({ behavior: 'smooth' });
+    });
 
-<script>
-  const hero = document.getElementById('top');
-  const bar  = document.getElementById('sticky-bar');
-  const obs  = new IntersectionObserver(([e]) => {
-    bar.classList.toggle('visible', !e.isIntersecting);
-  }, { threshold: 0 });
-  obs.observe(hero);
-</script>
+    // Scroll reveal
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObs = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('shown');
+          revealObs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    revealEls.forEach(el => revealObs.observe(el));
+
+    // Checklist counter
+    const checkboxes = document.querySelectorAll('#checklist input[type="checkbox"]');
+    const countEl = document.getElementById('check-count');
+    const messages = {
+      1: 'If even one of these resonates, you are not imagining it. These shifts are physiological, not personal.',
+      2: 'Two things checked. These experiences share the same root — the hormonal environment changing.',
+      3: 'Three. That is a clear pattern. This is biology, not a lack of effort.',
+      4: 'Four of five. This is almost certainly a hormonal support gap, not a willpower issue.',
+      5: 'All five. This guide was written specifically for where you are right now.'
+    };
+    checkboxes.forEach(cb => {
+      cb.addEventListener('change', () => {
+        const count = [...checkboxes].filter(c => c.checked).length;
+        if (count === 0) {
+          countEl.classList.remove('show');
+        } else {
+          countEl.textContent = messages[count];
+          countEl.classList.add('show');
+        }
+      });
+    });
+  </script>
 </body>
 </html>
